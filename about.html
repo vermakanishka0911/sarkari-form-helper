@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kanishka Verma | AI/ML & Web Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-light: #F8FAFC; /* Soft clean off-white */
+    --bg-card: rgba(255, 255, 255, 0.7); /* Frosted glass white */
+    --border-glass: rgba(255, 255, 255, 1);
+    --shadow-soft: 0 10px 40px rgba(0, 0, 0, 0.04);
+    --text-main: #0F172A;
+    --text-muted: #64748B;
+    --saffron: #FF6B00;
+    --cyan: #0EA5E9; /* Adjusted for better contrast on light bg */
+    --gradient-text: linear-gradient(135deg, var(--saffron) 0%, #FF3366 100%);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    line-height: 1.7;
+    overflow-x: hidden;
+    position: relative;
+    transition: all 0.3s ease;
+  }
+  
+  /* HINDI FONT INTEGRATION */
+  body[lang="hi"] { font-family: 'Noto Sans Devanagari', 'Outfit', sans-serif; }
+  [lang="en"] .hi { display: none !important; }
+  [lang="hi"] .en { display: none !important; }
+
+  /* =========================================
+     SOFT ANIMATED WATERCOLOR ORBS (LIGHT THEME)
+     ========================================= */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: -1;
+    opacity: 0.6;
+    animation: floatOrb 15s infinite alternate ease-in-out;
+  }
+  .orb-1 { top: -5%; left: -5%; width: 500px; height: 500px; background: rgba(255, 107, 0, 0.15); } /* Soft Saffron */
+  .orb-2 { top: 40%; right: -5%; width: 450px; height: 450px; background: rgba(14, 165, 233, 0.15); animation-delay: -5s; } /* Soft Blue/Cyan */
+  .orb-3 { bottom: -10%; left: 15%; width: 600px; height: 600px; background: rgba(255, 51, 102, 0.12); animation-delay: -10s; } /* Soft Pink */
+
+  @keyframes floatOrb {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(40px, -40px) scale(1.05); }
+    100% { transform: translate(-30px, 30px) scale(0.95); }
+  }
+
+  /* =========================================
+     NAVBAR
+     ========================================= */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 100;
+    background: rgba(248, 250, 252, 0.7);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+  }
+  .nav-logo { font-weight: 800; font-size: 24px; letter-spacing: -0.5px; }
+  .nav-logo span { color: var(--saffron); }
+  
+  .nav-actions { display: flex; gap: 12px; align-items: center; }
+
+  .btn-nav {
+    background: white;
+    color: var(--text-main);
+    padding: 8px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border: 1px solid rgba(0,0,0,0.08);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+  }
+  .btn-nav:hover {
+    border-color: var(--saffron);
+    box-shadow: 0 8px 20px rgba(255, 107, 0, 0.15);
+    transform: translateY(-2px);
+    color: var(--saffron);
+  }
+  .btn-primary-nav {
+    background: var(--saffron);
+    color: white !important;
+    border: none;
+  }
+  .btn-primary-nav:hover { background: #E65C00; color: white; }
+
+  /* =========================================
+     MAIN LAYOUT & ANIMATIONS
+     ========================================= */
+  .container { max-width: 1100px; margin: 150px auto 80px; padding: 0 24px; }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .anim-1 { animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  .anim-2 { animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards; opacity: 0; }
+  .anim-3 { animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards; opacity: 0; }
+  .anim-4 { animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards; opacity: 0; }
+
+  /* HERO */
+  .hero { text-align: center; margin-bottom: 60px; }
+  .greeting {
+    display: inline-block;
+    padding: 8px 24px;
+    background: white;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--saffron);
+    border: 1px solid rgba(255, 107, 0, 0.2);
+    margin-bottom: 24px;
+    box-shadow: 0 4px 15px rgba(255, 107, 0, 0.05);
+  }
+  .hero h1 {
+    font-size: clamp(40px, 8vw, 75px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+    color: var(--text-main);
+  }
+  .text-gradient {
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero p { font-size: 19px; color: var(--text-muted); max-width: 750px; margin: 0 auto; font-weight: 400;}
+
+  /* =========================================
+     AUTO-SCROLLING MARQUEE
+     ========================================= */
+  .marquee-container {
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    background: white;
+    border-top: 1px solid rgba(0,0,0,0.04);
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+    padding: 15px 0;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 80px;
+    display: flex;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+  }
+  .marquee-content {
+    display: flex;
+    white-space: nowrap;
+    animation: marquee 25s linear infinite;
+  }
+  .marquee-item {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 0 30px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  .marquee-item span { color: var(--saffron); font-size: 20px; } 
+  
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* =========================================
+     BENTO GRID & HOVER CARDS
+     ========================================= */
+  .grid-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+  @media (max-width: 768px) { .grid-container { grid-template-columns: 1fr; } }
+
+  .glass-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border-glass);
+    border-radius: 30px;
+    padding: 40px;
+    box-shadow: var(--shadow-soft);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+  }
+  
+  /* Extreme Light Hover Physics */
+  .glass-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.08), 0 0 0 2px rgba(255, 107, 0, 0.2);
+    background: rgba(255, 255, 255, 0.95);
+  }
+  .glass-card:hover .card-icon {
+    transform: scale(1.15) rotate(8deg);
+  }
+
+  .card-icon {
+    font-size: 45px;
+    margin-bottom: 20px;
+    display: inline-block;
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  
+  .glass-card h2 {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 25px;
+    color: var(--text-main);
+  }
+
+  /* =========================================
+     TIMELINE (EDUCATION/EXPERIENCE)
+     ========================================= */
+  .timeline {
+    border-left: 2px dashed rgba(0, 0, 0, 0.1);
+    padding-left: 30px;
+    position: relative;
+  }
+  .t-item { position: relative; margin-bottom: 35px; transition: 0.3s; }
+  .t-item:last-child { margin-bottom: 0; }
+  
+  /* Timeline glowing dot */
+  .t-item::before {
+    content: ''; position: absolute; left: -37px; top: 6px;
+    width: 12px; height: 12px; background: white; border: 3px solid var(--text-muted);
+    border-radius: 50%; transition: 0.4s ease;
+  }
+  .t-item:hover::before {
+    background: var(--saffron); border-color: var(--saffron);
+    box-shadow: 0 0 0 5px rgba(255, 107, 0, 0.15); transform: scale(1.2);
+  }
+  .t-item:hover { transform: translateX(8px); }
+
+  .t-date { font-size: 13px; font-weight: 700; color: var(--cyan); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; }
+  .t-title { font-size: 19px; font-weight: 700; color: var(--text-main); margin-bottom: 5px; }
+  .t-desc { font-size: 15px; color: var(--text-muted); line-height: 1.7; }
+
+  /* =========================================
+     FULL WIDTH STORY CARD
+     ========================================= */
+  .full-width { grid-column: 1 / -1; }
+  .story-text { font-size: 17px; color: var(--text-muted); margin-bottom: 20px; line-height: 1.8; }
+  .story-text strong { color: var(--text-main); font-weight: 700; }
+  
+  .highlight-box {
+    background: linear-gradient(90deg, rgba(255, 107, 0, 0.05), transparent);
+    border-left: 4px solid var(--saffron);
+    padding: 25px;
+    border-radius: 0 15px 15px 0;
+    margin: 30px 0;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--text-main);
+  }
+
+  /* TECH CHIPS */
+  .chips-wrapper { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+  .chip {
+    background: rgba(0, 0, 0, 0.03); padding: 6px 16px; border-radius: 20px;
+    font-size: 13px; font-weight: 600; color: var(--text-muted); border: 1px solid rgba(0,0,0,0.05);
+    transition: 0.3s;
+  }
+  .chip:hover { background: var(--cyan); color: white; border-color: var(--cyan); transform: translateY(-2px); box-shadow: 0 4px 10px rgba(14, 165, 233, 0.3);}
+
+  @media (max-width: 480px) {
+    .nav-actions { gap: 8px; }
+    .btn-nav { padding: 8px 14px; font-size: 13px; }
+    .hero h1 { font-size: 38px; }
+  }
+</style>
+</head>
+<body lang="en"> 
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <nav>
+    <div class="nav-logo">Kanishka<span>.</span></div>
+    <div class="nav-actions">
+     
+      <a href="index.html" class="btn-nav btn-primary-nav">
+        <span class="en">← Back to App</span>
+        <span class="hi">← ऐप पर वापस</span>
+      </a>
+    </div>
+  </nav>
+
+  <div class="container">
+    
+    <header class="hero anim-1">
+      <div class="greeting">
+        <span class="en">✨ Engineering the Future, Beautifully.</span>
+        <span class="hi">✨ शानदार और भविष्य की वेब डिजाइन।</span>
+      </div>
+      <h1>
+        <span class="en">I'm</span><span class="hi">मैं हूँ</span> 
+        <span class="text-gradient">Kanishka Verma</span>
+      </h1>
+      <p>
+        <span class="en">A Website Designer and Tech Enthusiast. I blend the complex logic of AI/ML with the seamless creativity of modern web design to build digital experiences that matter.</span>
+        <span class="hi">मैं एक वेबसाइट डिज़ाइनर और टेक एंथूसियास्ट हूँ। मैं AI/ML की लॉजिक और वेब डिज़ाइन की क्रिएटिविटी को मिलाकर ऐसे प्लेटफॉर्म बनाती हूँ जो सच में लोगों के काम आएं।</span>
+      </p>
+    </header>
+
+    <div class="marquee-container anim-2">
+      <div class="marquee-content">
+        <div class="marquee-item"><span>•</span> UI/UX Design</div>
+        <div class="marquee-item"><span>•</span> Frontend Development</div>
+        <div class="marquee-item"><span>•</span> Web Animations</div>
+        <div class="marquee-item"><span>•</span> Artificial Intelligence</div>
+        <div class="marquee-item"><span>•</span> Machine Learning</div>
+        <div class="marquee-item"><span>•</span> Python</div>
+        <div class="marquee-item"><span>•</span> HTML / CSS / JS</div>
+        <div class="marquee-item"><span>•</span> UI/UX Design</div>
+        <div class="marquee-item"><span>•</span> Frontend Development</div>
+        <div class="marquee-item"><span>•</span> Web Animations</div>
+        <div class="marquee-item"><span>•</span> Artificial Intelligence</div>
+        <div class="marquee-item"><span>•</span> Machine Learning</div>
+        <div class="marquee-item"><span>•</span> Python</div>
+        <div class="marquee-item"><span>•</span> HTML / CSS / JS</div>
+      </div>
+    </div>
+
+    <div class="grid-container">
+      
+      <div class="glass-card anim-3">
+        <div class="card-icon">🎓</div>
+        <h2>
+          <span class="en">My Education</span>
+          <span class="hi">मेरी शिक्षा</span>
+        </h2>
+        <div class="timeline">
+          
+          <div class="t-item">
+            <div class="t-date">
+              <span class="en">Currently Pursuing</span>
+              <span class="hi">वर्तमान में</span>
+            </div>
+            <div class="t-title">B.Tech in CSE (AI & ML)</div>
+            <div class="t-desc">
+              <span class="en">Diving deep into Artificial Intelligence and Machine Learning. Learning how to build smart algorithms that power the future of technology.</span>
+              <span class="hi">आर्टिफिशियल इंटेलिजेंस और मशीन लर्निंग की गहराई से पढ़ाई कर रही हूँ। मैं सीख रही हूँ कि कैसे स्मार्ट एल्गोरिदम बनाए जाएं जो भविष्य की तकनीक को चला सकें।</span>
+            </div>
+          </div>
+
+          <div class="t-item">
+            <div class="t-date">
+              <span class="en">Completed</span>
+              <span class="hi">पूरा किया</span>
+            </div>
+            <div class="t-title">Diploma in CSE</div>
+            <div class="t-desc">
+              <span class="en">Built my core technical foundation here. Mastered the fundamentals of coding, logic building, and software architecture.</span>
+              <span class="hi">यहाँ मैंने अपनी तकनीकी नींव (foundation) मजबूत की। कोडिंग, लॉजिक बिल्डिंग और सॉफ्टवेयर आर्किटेक्चर की बुनियादी बातें सीखीं।</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="glass-card anim-3">
+        <div class="card-icon">💼</div>
+        <h2>
+          <span class="en">Work Experience</span>
+          <span class="hi">कार्य अनुभव</span>
+        </h2>
+        <div class="timeline">
+
+          <div class="t-item">
+            <div class="t-date">
+              <span class="en">Present</span>
+              <span class="hi">वर्तमान</span>
+            </div>
+            <div class="t-title">
+              <span class="en">Freelance Web Designer</span>
+              <span class="hi">फ्रीलांस वेब डिज़ाइनर</span>
+            </div>
+            <div class="t-desc">
+              <span class="en">Working directly with clients to bring their ideas to life. From designing tech startup concepts to developing professional portfolios with modern, fluid animations.</span>
+              <span class="hi">क्लाइंट्स के साथ सीधे काम करके उनके आइडियाज को हकीकत में बदलना। टेक स्टार्टअप्स के कॉन्सेप्ट डिजाइन करने से लेकर शानदार एनिमेशन वाले प्रोफेशनल पोर्टफोलियो बनाने तक।</span>
+            </div>
+            <div class="chips-wrapper">
+              <span class="chip">Startups</span>
+              <span class="chip">Glassmorphism</span>
+              <span class="chip">Freelance</span>
+            </div>
+          </div>
+
+          <div class="t-item">
+            <div class="t-date">
+              <span class="en">Previous Role (6 Months)</span>
+              <span class="hi">पिछला काम (6 महीने)</span>
+            </div>
+            <div class="t-title">
+              <span class="en">Web Designer</span>
+              <span class="hi">वेब डिज़ाइनर</span>
+            </div>
+            <div class="t-desc">
+              <span class="en">Worked at <strong>Aaj Tech Lab</strong>. Gained hands-on industry experience. Collaborated with teams to design user-friendly web interfaces and improved overall site performance.</span>
+              <span class="hi"><strong>Aaj Tech Lab</strong> में काम किया। इंडस्ट्री का प्रैक्टिकल अनुभव लिया और वेबसाइट की परफॉरमेंस और लुक्स को बेहतर बनाया।</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="glass-card full-width anim-4">
+        <div class="card-icon">🚀</div>
+        <h2>
+          <span class="en">The Story behind "Sarkari Form Helper"</span>
+          <span class="hi">"Sarkari Form Helper" के पीछे की कहानी</span>
+        </h2>
+        
+        <p class="story-text">
+          <span class="en">Have you ever seen someone standing confused outside a Tehsil office or a CSC center, holding a stack of papers and not knowing which form to fill out?</span>
+          <span class="hi">क्या आपने कभी किसी को तहसील या CSC सेंटर के बाहर कागजों का बंडल लिए परेशान खड़े देखा है, जिसे नहीं पता कि कौन सा फॉर्म भरना है?</span>
+        </p>
+        
+        <p class="story-text">
+          <span class="en">That confusion is exactly what inspired this project. In a rapidly digitizing India, there is a massive gap between complex government bureaucracy and the everyday citizen. I built <strong>Sarkari Form Helper</strong> for the <em>CodeYogi AI Challenge</em> to act as a bridge across that gap.</span>
+          <span class="hi">उसी परेशानी ने मुझे यह प्रोजेक्ट बनाने की प्रेरणा दी। तेजी से डिजिटल होते भारत में, सरकारी कागजी कार्यवाही और आम नागरिक के बीच एक बहुत बड़ा गैप है। मैंने CodeYogi AI Challenge के लिए <strong>Sarkari Form Helper</strong> बनाया ताकि इस गैप को भरा जा सके।</span>
+        </p>
+
+        <div class="highlight-box">
+          <span class="en">"Technology is only powerful when it reaches the grassroots. I wanted to use my web design skills to solve a real, everyday problem for the common man."</span>
+          <span class="hi">"तकनीक तभी ताकतवर है যখন वह जमीनी स्तर तक पहुंचे। मैं अपनी वेब डिज़ाइनिंग स्किल्स का इस्तेमाल आम आदमी की रोज़मर्रा की परेशानी सुलझाने के लिए करना चाहती थी।"</span>
+        </div>
+
+        <p class="story-text">
+          <strong>
+            <span class="en">What exactly is this project?</span>
+            <span class="hi">यह प्रोजेक्ट आखिर है क्या?</span>
+          </strong><br>
+          <span class="en">It is a streamlined, step-by-step digital guide. Instead of throwing heavy legal jargon at the user, it asks two simple questions: <em>"What form do you need?"</em> and <em>"What is your problem?"</em> It then outputs the exact steps, required documents, office locations, and fees in simple <strong>Hindi</strong>.</span>
+          <span class="hi">यह एक आसान, स्टेप-बाय-स्टेप डिजिटल गाइड है। मुश्किल सरकारी भाषा के बजाय, यह सिर्फ दो आसान सवाल पूछता है: <em>"आपको कौन सा फॉर्म चाहिए?"</em> और <em>"क्या समस्या है?"</em> इसके बाद यह आसान हिंदी में पूरी जानकारी, जरूरी डॉक्यूमेंट्स, ऑफिस का पता और फीस बता देता है।</span>
+        </p>
+
+        <p class="story-text">
+          <span class="en">As a <strong>Builder of Bharat</strong>, this project reflects my core belief: Good design isn't just about looking pretty; it’s about making complex things incredibly simple to use.</span>
+          <span class="hi">एक <strong>Builder of Bharat</strong> के तौर पर, यह प्रोजेक्ट मेरी सोच को दर्शाता है: अच्छा डिज़ाइन सिर्फ सुंदर दिखने के लिए नहीं होता; यह मुश्किल चीजों को आसान बनाने के लिए होता है।</span>
+        </p>
+
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // LANGUAGE TOGGLE FUNCTION
+
+  </script>
+</body>
+</html>
